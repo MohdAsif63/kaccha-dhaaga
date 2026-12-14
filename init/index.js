@@ -2,7 +2,8 @@ const mongoose = require("mongoose");
 const initdata = require("./data.js");
 const Product = require("../models/product.js");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/kaccha-dhaaga";
+// Atlas connection string
+const MONGO_URL = "mongodb+srv://kaccha-Dhaaga:wali8037@cluster0.ppzxgvl.mongodb.net/kaccha-dhaaga?retryWrites=true&w=majority";
 
 async function main() {
   await mongoose.connect(MONGO_URL);
