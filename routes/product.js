@@ -228,7 +228,7 @@ router.get("/:id", wrapAsync(async (req, res) => {
         return res.redirect("/products");
     }
 
-    res.render("pages/show.ejs", {
+    res.render("pages/Show.ejs", {
         product
     });
 
