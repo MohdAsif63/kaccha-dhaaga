@@ -1,0 +1,171 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<section class="hero-section">
+    <img
+        src="/images/hero-banner.png"
+        alt="Kaccha Dhaaga Ethnic Wear Collection"
+        class="img-fluid w-100"
+    >
+</section>
+
+<section class="shop-collection-section pt-5 pb-5">
+    <div class="container">
+
+        <h1 class="section-heading text-center mb-4">
+            <b>Shop by Collection</b>
+            <div class="heading-divider">
+                <span>✦</span>
+            </div>
+        </h1>
+
+        <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 gx-4 gy-4">
+
+            <% if (salwarSuit) { %>
+                <div class="col">
+                    <div class="card product-card">
+                        <img
+                            src="<%= salwarSuit.images[0].url %>"
+                            class="card-img-top product-card-img"
+                            alt="<%= salwarSuit.name %>"
+                             
+                        >
+                        <div class="card-body">
+                            <p class="card-text text-center" style="margin-top: 3px;">
+                                <b class="product-card-name">Salwar Suit</b>
+                            </p>
+                            <form method="GET" action="/category/Salwar Suit">
+                                <button class="add-product-btn w-100">
+                                    Explore Collection
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <% if (farshi) { %>
+                <div class="col">
+                    <div class="card product-card">
+                        <img
+                            src="<%= farshi.images[0].url %>"
+                            class="card-img-top product-card-img"
+                            alt="<%= farshi.name %>"
+                            
+                        >
+                        <div class="card-body">
+                            <p class="card-text text-center" style="margin-top: 3px;">
+                                <b class="product-card-name">Farshi</b>
+                            </p>
+                            <form method="GET" action="/category/Farshi">
+                                <button class="add-product-btn w-100">
+                                    Explore Collection
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <% if (lehenga) { %>
+                <div class="col">
+                    <div class="card product-card">
+                        <img
+                            src="<%= lehenga.images[0].url %>"
+                            class="card-img-top product-card-img"
+                            alt="<%= lehenga.name %>"
+                           
+                        >
+                        <div class="card-body">
+                            <p class="card-text text-center" style="margin-top: 3px;">
+                                <b class="product-card-name">Lehenga</b>
+                            </p>
+                            <form method="GET" action="/category/Lehenga">
+                                <button class="add-product-btn w-100">
+                                    Explore Collection
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+            <% if (garara) { %>
+                <div class="col">
+                    <div class="card product-card">
+                        <img
+                            src="<%= garara.images[0].url %>"
+                            class="card-img-top product-card-img"
+                            alt="<%= garara.name %>"
+                            
+                        >
+                        <div class="card-body">
+                            <p class="card-text text-center" style="margin-top: 3px;">
+                                <b class="product-card-name">Garara</b>
+                            </p>
+                            <form method="GET" action="/category/Garara">
+                                <button class="add-product-btn w-100">
+                                    Explore Collection
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+
+        </div>
+    </div>
+</section>
+
+<section class="brand-story-section pt-2 pb-5">
+    <div class="container">
+
+        <h1 class="section-heading text-center mb-4">
+            <b>The Story of Kaccha Dhaaga</b>
+            <div class="heading-divider">
+                <span>✦</span>
+            </div>
+        </h1>
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <img
+    src="/images/brand-story.png"
+    class="img-fluid w-100 brand-story-img"
+    alt="Kaccha Dhaaga Brand Story"
+>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="text-center px-lg-3">
+
+                    <h2 class="brand-story-title mb-4">
+                        <b>Tradition, Woven With Elegance.</b>
+                    </h2>
+
+                    <div class="brand-story-divider mx-auto mb-4"></div>
+
+                    <p class="fs-5 lh-lg">
+                        At Kaccha Dhaaga, we believe every outfit
+                        tells a beautiful story. A story of tradition,
+                        elegance and timeless beauty.
+                    </p>
+
+                    <p class="fs-6 lh-lg">
+                        From graceful Salwar Suits to beautiful
+                        Lehengas, every collection celebrates
+                        the charm of Indian ethnic fashion.
+                    </p>
+
+                    <p class="fs-6 lh-lg">
+                        We bring together traditional inspiration
+                        and modern elegance to make every moment special.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

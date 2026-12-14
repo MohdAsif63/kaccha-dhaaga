@@ -1,0 +1,195 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container my-4">
+
+    <h2 class="product-title text-center mb-4">
+        <b>Complete Your Payment</b>
+        <div class="heading-divider" style="margin: -5px auto 8px;">
+            <span>✦</span>
+        </div>
+    </h2>
+
+    <div class="row justify-content-center align-items-stretch g-4">
+        <div class="col-lg-5 col-md-6">
+
+            <div class="product-form-card p-3 h-100">
+
+                <h2 class="product-title mb-3">
+                    Order Summary
+                </h2>
+
+                <div class="row align-items-center mb-3">
+
+                    <div class="col-4">
+                        <img
+                            src="<%= product.images[0].url %>"
+                            alt="<%= product.name %>"
+                            class="img-fluid rounded"
+                        >
+                    </div>
+
+                    <div class="col-8">
+
+                        <h5 class="fw-bold mb-4"
+    style="color: var(--color-heading);">
+    <%= product.name %>
+</h5>
+
+                        <p class="mb-2">
+                            Size :
+                            <strong style="color: var(--color-text);">
+                                <%= selectedSize %>
+                            </strong>
+                        </p>
+
+                        <p class="mb-2">
+                            Quantity :
+                            <strong style="color: var(--color-text);">
+                                <%= quantity %>
+                            </strong>
+                        </p>
+
+                        <p class="mb-0">
+                            Price per item :
+                            <strong style="color: var(--color-text);">
+                                ₹<%= product.price.toLocaleString("en-IN") %>
+                            </strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <strong style="color: var(--color-text);">
+                        ₹<%= totalPrice.toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total Amount</strong>
+                    <strong style="color: var(--color-text);">
+                        ₹<%= totalPrice.toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 col-md-6">
+
+            <div class="product-form-card p-3 h-100">
+
+                <h2 class="product-title text-center mb-3">
+                    Scan & Pay
+                </h2>
+
+                <div class="text-center">
+
+                    <img
+                        src="/images/upi-qr.jpeg"
+                        alt="UPI Payment QR Code"
+                        class="img-fluid rounded"
+                        style="max-width: 180px;"
+                    >
+
+                </div>
+
+                <hr class="my-3">
+
+               
+                <div class="text-center">
+
+                    <h5 style="color: var(--color-heading);">
+                        Pay Online
+                    </h5>
+
+                    <p class="mb-0 checkout-payment-note">
+                        After payment, enter your UPI Transaction ID
+                        and upload the payment screenshot below.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-10 col-md-12">
+
+            <div class="product-form-card p-3">
+
+                <h3 class="product-title mb-3">
+                    Payment Confirmation
+                </h3>
+
+                <form
+                    action="/products/<%= product._id %>/payment"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+               
+                    <input type="hidden" name="customerName" value="<%= customer ? customer.customerName : '' %>">
+                    <input type="hidden" name="phone" value="<%= customer ? customer.phone : '' %>">
+                    <input type="hidden" name="email" value="<%= customer ? customer.email : '' %>">
+                    <input type="hidden" name="address" value="<%= customer ? customer.address : '' %>">
+                    <input type="hidden" name="city" value="<%= customer ? customer.city : '' %>">
+                    <input type="hidden" name="pincode" value="<%= customer ? customer.pincode : '' %>">
+                    <input type="hidden" name="selectedSize" value="<%= selectedSize %>">
+                    <input type="hidden" name="quantity" value="<%= quantity %>">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            UPI Transaction ID *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="transactionId"
+                            class="form-control"
+                            placeholder="Enter UPI Transaction ID"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Payment Screenshot *
+                        </label>
+
+                        <input
+                            type="file"
+                            name="paymentScreenshot"
+                            class="form-control"
+                            accept="image/*"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="add-product-btn w-100"
+                    >
+                        <b>Submit</b>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,211 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container my-5">
+    <div class="product-form-card p-4">
+        <div class="row g-5 align-items-stretch">
+
+            <div class="col-md-6 d-flex">
+                <div class="d-flex gap-3 w-100">
+                    
+                    
+                    <div class="d-flex flex-column gap-2" style="width: 80px; flex-shrink: 0;">
+                        <% for(let i = 0; i < product.images.length; i++) { %>
+                            <img 
+                                src="<%= product.images[i].url %>" 
+                                alt="Thumbnail" 
+                                class="img-thumbnail" 
+                                style="width: 80px; height: 100px; object-fit: cover; cursor: pointer; border-radius: 8px; border: 1px solid #ddd;"
+                                onclick="document.getElementById('mainImage').src = this.src;"
+                            >
+                        <% } %>
+                    </div>
+
+                    
+                    <div class="flex-grow-1 d-flex" style="border-radius: 14px; overflow: hidden; min-height: 500px;">
+                        <img 
+                            src="<%= product.images && product.images.length > 0 ? product.images[0].url : '/images/default.jpg' %>" 
+                            alt="Product Image" 
+                            id="mainImage"
+                            style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+           
+            <div class="col-md-6 d-flex flex-column justify-content-center">
+                <form method="POST" action="/products/checkout">
+                    <input type="hidden" name="id" value="<%= product._id %>">
+                    <input type="hidden" name="quantity" id="quantityInput" value="1">
+
+                    <div class="product-details">
+                        <h6 class="product-brand">KACCHA DHAAGA COLLECTION</h6>
+                        <h2 class="product-name"><%= product.name %></h2>
+                        <h3 class="product-price">₹ <%= product.price.toLocaleString("en-IN") %></h3>
+                        <p class="product-description"><%= product.description %></p>
+                        
+                        <hr>
+
+                        <p class="product-info">
+                            <strong>Category :</strong> <%= product.category %>
+                        </p>
+
+                        <div class="product-info">
+                            <strong>Available Sizes :</strong>
+                            <div class="size-options mt-2">
+                                <% product.sizes.forEach(size => { %>
+                                    <label class="size-option">
+                                        <input type="radio" name="selectedSize" value="<%= size %>" required>
+                                        <span class="size-box"><%= size %></span>
+                                    </label>
+                                <% }) %>
+                            </div>
+                        </div>
+
+                        <div class="stock mt-3">
+                            <strong>Stock Status :</strong>&nbsp;&nbsp;
+                            <% if (product.stock) { %>
+                                <span class="stock-badge in-stock"><span class="stock-dot"></span> In Stock</span>
+                            <% } else { %>
+                                <span class="stock-badge out-of-stock"><span class="stock-dot"></span> Out of Stock</span>
+                            <% } %>
+                        </div>
+
+                        <% if (!product.stock) { %>
+                            <div class="alert alert-danger mt-3 mb-0" role="alert">
+                                This product is currently out of stock.
+                            </div>
+                        <% } %>
+
+                        <div class="quantity-section mt-3">
+                            <strong><label>Quantity :</label></strong>
+                            <div class="quantity-control">
+                                <button type="button" id="decreaseQty">−</button>
+                                <span class="quantity-number" id="quantity">1</span>
+                                <button type="button" id="increaseQty">+</button>
+                            </div>
+                        </div>
+
+                        <div class="product-btns mt-4">
+                            <button type="submit" name="action" value="buy" class="buy-now-btn" <%= !product.stock ? "disabled" : "" %>>
+                                <i class="fa-solid fa-bolt-lightning"></i> Buy Now
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <% if (currUser && currUser.role === "admin") { %>
+        <div class="container mb-4 mt-5">
+            <div class="d-flex justify-content-center align-items-center gap-3">
+                <a href="/products/<%= product._id %>/edit" class="add-product-btn text-decoration-none">
+                    <i class="fa-solid fa-pen-to-square me-2"></i> Edit Product
+                </a>
+                <form method="POST" action="/products/<%= product._id %>?_method=DELETE" class="mb-0">
+                    <button type="submit" class="add-product-btn btn-danger">
+                        <i class="fa-solid fa-trash me-2"></i> Delete Product
+                    </button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-12 mb-3">
+
+            <h1 class="section-heading text-center mb-4">
+                <b>Customers Reviews</b>
+                <div class="heading-divider"><span>✦</span></div>
+            </h1>
+
+            <div class="card border rounded-4 shadow-sm p-3 p-lg-4 mb-4" style="background-color: var(--color-card);">
+                <form method="POST" action="/products/<%= product._id %>/reviews" novalidate class="needs-validation">
+                    <div class="row align-items-center g-4">
+
+                        <div class="col-lg-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 75px; height: 75px; background-color: var(--color-sage);">
+                                    <i class="fa-solid fa-pen fs-2" style="color: var(--color-button);"></i>
+                                </div>
+                                <div>
+                                    <h3 class="fw-bold mb-1" style="color: var(--color-heading);">Write a Review</h3>
+                                    <p class="mb-0" style="color: var(--color-text);">Share your experience with this product.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-auto border-start pe-4"> 
+                            <label for="rating" class="form-label fw-semibold">Your Rating</label>
+                            <fieldset class="starability-growRotate">
+                                <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+                                <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                                <label for="first-rate1" title="Terrible">1 star</label>
+                                <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+                                <label for="first-rate2" title="Not good">2 stars</label>
+                                <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+                                <label for="first-rate3" title="Average">3 stars</label>
+                                <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+                                <label for="first-rate4" title="Very good">4 stars</label>
+                                <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+                                <label for="first-rate5" title="Amazing">5 stars</label>
+                            </fieldset>
+                        </div>
+
+                        <div class="col-lg-4 border-start">
+                            <label for="comment" class="form-label fw-semibold">Your Review</label>
+                            <textarea name="review[comment]" id="comment" rows="2" class="form-control mb-4" placeholder="Tell us what you liked about this product..." required></textarea>
+                        </div>
+
+                        <div class="col-lg-2">
+                            <button type="submit" class="add-product-btn w-100">
+                                <i class="fa-solid fa-paper-plane me-2"></i> Submit
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mt-2">
+                <h3 id="reviews-section" class="mb-0 fw-semibold" style="color: var(--color-heading);">
+                    <b>All Reviews</b>
+                </h3>
+            </div>
+            <hr class="flex-grow-1 opacity-100" style="border-top: 2px solid var(--color-heading);">
+
+            <div class="row g-4">
+                <% for(review of product.reviews){ %>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm rounded-4 position-relative review-card" style="background-color: var(--color-card);">
+                            <div class="card-body p-2 d-flex flex-column gap-2">
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                    <div class="d-flex align-items-center gap-2 flex-shrink-0 pe-3 border-end" style="border-color: var(--color-border) !important;">
+                                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background-color: var(--color-sage); color: var(--color-heading);">
+                                            <i class="fa-solid fa-user"></i>
+                                        </div>
+                                        <h6 class="mb-0 fw-bold" style="color: var(--color-heading);">
+                                            <%= review.author ? review.author.username : "Deleted User" %>
+                                        </h6>
+                                    </div>
+                                    <p class="card-text starability-result review-stars mb-0" data-rating="<%= review.rating %>"></p>
+                                </div>
+                                <p class="card-text mb-0" style="line-height: 1.2; padding-left: 10px;"><%= review.comment %></p>
+                            </div>
+                            <% if (currUser && (review.author._id.equals(currUser._id) || currUser.role === "admin")) { %>
+                                <form method="POST" class="position-absolute top-0 end-0 mt-3 me-3 mb-0" action="/products/<%= product._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                    <button class="add-product-btn" style="padding: 0.3rem 0.6rem; font-size: 1rem;">Delete</button>
+                                </form>
+                            <% } %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+
+        </div>
+    </div>
+
+</div>

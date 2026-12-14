@@ -1,0 +1,189 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container my-5 ">
+  <div class="product-form-card add-new-product-form">
+
+    <div class="form-header">
+      <div>
+        <h2 class="product-title">Add New Product</h2>
+        <p class="head-title">Add a new piece to your collection.</p>
+      </div>
+
+      <a href="/products" class="add-product-btn" style="text-decoration: none">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Products
+      </a>
+    </div>
+
+    <hr class="form-divider" />
+
+    <form method="POST" action="/products" novalidate class="needs-validation" enctype="multipart/form-data" autocomplete="off">
+
+      <div class="row form-layout">
+
+        <div class="col-md-6 product-details">
+
+          <div class="mb-3">
+            <label for="name" class="form-label">
+              Product Name <span>*</span>
+            </label>
+
+            <input
+              name="product[name]"
+              id="name"
+              placeholder="Enter product name"
+              type="text"
+              class="form-control"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">
+              Description <span>*</span>
+            </label>
+
+            <textarea
+              name="product[description]"
+              id="description"
+              placeholder="Enter product description"
+              class="form-control"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+          <div class="row">
+
+            <div class="mb-3 col-md-6">
+              <label for="price" class="form-label">
+                Price <span>*</span>
+              </label>
+
+              <input
+                name="product[price]"
+                id="price"
+                placeholder="Enter price"
+                type="number"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="mb-3 col-md-6 cat-lb">
+              <label for="category" class="form-label">
+                Category <span>*</span>
+              </label>
+
+              <select
+                name="product[category]"
+                id="category"
+                class="form-select"
+                required
+              >
+                <option value="">Select Category</option>
+                <option value="Salwar Suit">Salwar Suit</option>
+                <option value="Farshi">Farshi</option>
+                <option value="Lehenga">Lehenga</option>
+                <option value="Garara">Garara</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="row">
+
+            <div class="mb-3 col-md-6">
+              <label for="sizes" class="form-label">
+                Available Sizes <span>*</span>
+              </label>
+
+              <input
+                name="product[sizes]"
+                id="sizes"
+                placeholder="e.g. S, M, L, XL"
+                type="text"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <div class="mb-3 col-md-6 stc-lb">
+              <label for="stock" class="form-label">
+                Stock Status <span>*</span>
+              </label>
+
+              <select
+                name="product[stock]"
+                id="stock"
+                class="form-select"
+              >
+                <option value="true">In Stock</option>
+                <option value="false">Out of Stock</option>
+              </select>
+            </div>
+
+          </div>
+          
+        </div>
+
+        <div class="product-image-section col-md-6 d-flex flex-column justify-content-center">
+
+          <label class="form-label">Product Image</label>
+
+           <div class="image-upload-box p-4 text-center" style="border: 2px dashed #ccc; border-radius: 12px; background-color: #fafafa;">
+            <i class="fa-regular fa-image fa-2x text-muted mb-2"></i>
+            <h5 class="mb-2">Upload Product Image</h5>
+            <small class="text-muted d-block mb-3">Select multiple images if needed (max 5).</small>
+            
+            <input type="file" name="images" id="productImage" accept="image/*" class="form-control" multiple />
+          </div>
+          <div class="checkbox mt-3">
+                      <div class="mt-2">
+            <div class="form-check">
+              <input
+                type="checkbox"
+                name="product[isFeatured]"
+                id="isFeatured"
+                value="true"
+                class="form-check-input"
+              />
+
+              <label for="isFeatured" class="form-check-label ">
+                Show Featured Collection
+              </label>
+            </div>
+          </div>
+
+    <div>
+    <div class="form-check">
+        <input
+            type="checkbox"
+            name="product[isActive]"
+            id="isActive"
+            value="true"
+            class="form-check-input"
+            checked
+        />
+        <label for="isActive" class="form-check-label">
+            Active Product (Visible on Website)
+        </label>
+    </div>
+</div>
+          </div>
+
+        </div>
+        
+      <hr class="form-divider" />
+
+     <div class="text-end">
+        <button type="submit" class="add-product-btn px-5 py-2">
+          <i class="fa-solid fa-plus me-2"></i> Add Product
+        </button>
+      </div>
+
+
+    </form>
+  </div>
+</div>

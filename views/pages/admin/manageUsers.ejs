@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+    <div class="mb-4">
+        <h1 class="section-heading"><b>Manage Users</b></h1>
+        <p>View all registered customers.</p>
+    </div>
+
+       
+    <div class="row mb-4">
+        <div class="col-md-4 col-sm-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #EDF1E5; border-radius: 12px;" id="manageUsersTableCard">
+                <div class="d-flex align-items-center gap-4">
+                    
+                   
+                    <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                         style="width: 65px; height: 65px; background-color: rgba(82, 107, 50, 0.15); flex-shrink: 0;">
+                        <i class="fa-solid fa-users" style="color: #3e4f26; font-size: 1.5rem;"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="fw-bold mb-0" style="color: #3e4f26; font-size: 2.2rem; line-height: 1.2;">
+                            <%= users.length %>
+                        </h2>
+                        <p class="mb-0 fw-semibold" style="font-size: 0.85rem; color: #555;">
+                            Total Registered Users
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="card border-0 shadow-sm p-3">
+        <h4 class="mb-3">All Customers</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Joined Date</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if(users.length === 0) { %>
+                        <tr><td colspan="4" class="text-center py-4">No users found!</td></tr>
+                    <% } %>
+                    <% for(let user of users) { %>
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center bg-light" style="width: 35px; height: 35px;">
+                                        <i class="fa-solid fa-user text-muted"></i>
+                                    </div>
+                                    <span class="fw-semibold"><%= user.username %></span>
+                                </div>
+                            </td>
+                            <td><%= user.email %></td>
+                            <td>
+                                <% if(user.createdAt) { %>
+                                    <%= new Date(user.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+                                <% } else { %>
+                                    N/A
+                                <% } %>
+                            </td>
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-3">
+                                    <a href="/admin/users/<%= user._id %>" class="add-product-btn text-decoration-none py-1 px-3" style="font-size: 0.85rem;">
+                                        View
+                                    </a>
+                                    <form action="/admin/users/<%= user._id %>?_method=DELETE" method="POST" class="mb-0">
+                                       <button type="submit" class="btn btn-danger btn-sm" style="font-size: 0.85rem; padding: 0.25rem 0.75rem;">
+                                                          Delete
+                                                      </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

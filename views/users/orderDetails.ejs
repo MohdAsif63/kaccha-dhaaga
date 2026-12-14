@@ -1,0 +1,137 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="section-heading">Order Details</h1>
+            <p>View your order and payment information.</p>
+        </div>
+
+       <a href="/myorders" class="add-product-btn text-decoration-none py-2 px-3">
+    <i class="fa-solid fa-arrow-left me-2"></i> Back to My Orders
+           </a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Order Information</h4>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Order ID</p>
+                <h6>#<%= order._id %></h6>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Order Date</p>
+                <h6><%= order.createdAt ? order.createdAt.toDateString() : "N/A" %></h6>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Order Status</p>
+                <span class="badge px-3 py-2 rounded-pill <%= order.orderStatus === 'Delivered' ? 'bg-success' : (order.orderStatus === 'Cancelled' ? 'bg-danger' : (order.orderStatus === 'Confirmed' ? 'bg-primary' : 'bg-warning text-dark')) %>">
+                    <%= order.orderStatus %>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Ordered Product</h4>
+
+        <div class="row align-items-center g-3">
+            <div class="col-md-2">
+                <img
+                    src="<%= order.product ? order.product.images[0].url : 'https://placehold.co/200x240' %>"
+                    alt="Product"
+                    class="img-fluid rounded"
+                    style="width: 120px; height: 150px; object-fit: cover;"
+                >
+            </div>
+
+            <div class="col-md-6">
+                <h5><%= order.product ? order.product.name : "Product unavailable" %></h5>
+                <p class="mb-1">Size: <%= order.selectedSize %></p>
+                <p class="mb-1">Quantity: <%= order.quantity %></p>
+                <p class="mb-0">Price: ₹<%= order.price.toLocaleString("en-IN") %></p>
+            </div>
+
+            <div class="col-md-4 text-md-end ">
+                <h5 class="fw-bold fs-5">Total: ₹<%= order.totalPrice.toLocaleString("en-IN") %></h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mb-4">
+        <h4 class="mb-3">Delivery Address</h4>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Customer Name</p>
+                <h6><%= order.customerName %></h6>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Phone Number</p>
+                <h6><%= order.phone %></h6>
+            </div>
+
+            <div class="col-12">
+                <p class="text-muted mb-1">Full Address</p>
+                <h6>
+                    <%= order.address %>,
+                    <%= order.city %>,
+                    <%= order.pincode %>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="card border-0 shadow-sm p-4 mt-4">
+    <h4 class="mb-3">Payment Details</h4>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Method</p>
+                <h6>UPI</h6>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Transaction ID / UTR</p>
+                <h6><%= order.transactionId %></h6>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Amount</p>
+                <h6>₹<%= order.totalPrice.toLocaleString("en-IN") %></h6>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Status</p>
+                <span class="badge <%= order.paymentStatus === 'Paid' ? 'bg-success' : 'bg-warning text-dark' %>">
+                    <%= order.paymentStatus %>
+                </span>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 text-center">
+            <p class="text-muted mb-2">Payment Screenshot</p>
+            <% if (order.paymentScreenshot) { %>
+                <a href="<%= order.paymentScreenshot %>" target="_blank">
+                    <img 
+                        src="<%= order.paymentScreenshot %>" 
+                        alt="Payment Screenshot" 
+                        class="img-thumbnail rounded"
+                        style="max-width: 200px; max-height: 200px; object-fit: contain;"
+                    >
+                </a>
+                <p class="text-muted mt-2" style="font-size: 0.8rem;">Click to view full size</p>
+            <% } else { %>
+                <p class="text-danger">No screenshot uploaded.</p>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+</div>

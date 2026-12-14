@@ -1,0 +1,62 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="home-header py-4">
+
+    <h1><%= category %> Collection</h1>
+
+    <div class="heading-divider">
+        <span>✦</span>
+    </div>
+
+</div>
+
+
+<div class="container mt-3 category-page">
+
+    <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 gx-4 gy-4">
+
+        <% for (let product of products) { %>
+
+            <div class="col">
+
+                <a href="/products/<%= product._id %>"
+                   class="text-decoration-none text-dark d-block">
+
+                    <div class="card product-card">
+
+                        <img
+                            src="<%= product.images && product.images.length > 0 ? product.images[0].url : '/images/default.jpg' %>"
+                            class="card-img-top product-card-img"
+                            alt="<%= product.name %>"
+                        >
+
+                        <div class="card-body">
+
+                            <p class="card-text text-center" style="margin-top: 3px; text-align: left !important;">
+
+                                <b class="product-card-name">
+                                    <%= product.name %>
+                                </b>
+
+                                <br>
+
+                                <span class="product-card-price">
+                                    &#8377; <%= product.price.toLocaleString("en-IN") %>
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>

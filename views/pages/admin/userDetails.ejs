@@ -1,0 +1,45 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="section-heading">Customer Details</h1>
+            <p>View registered customer information.</p>
+        </div>
+
+        <a href="/admin/users" class="add-product-btn text-decoration-none">
+    <i class="fa-solid fa-arrow-left me-2"></i> Back to Customers
+</a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4">
+        <h4 class="mb-4">Personal Information</h4>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Username</p>
+                <h6><%= user.username %></h6>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Email Address</p>
+                <h6><%= user.email %></h6>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Account Role</p>
+                <h6><%= user.role %></h6>
+            </div>
+
+            <div class="col-md-6">
+                <p class="text-muted mb-1">Registration Date</p>
+                <h6>
+                    <%= user.createdAt ? user.createdAt.toDateString() : "N/A" %>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+</div>

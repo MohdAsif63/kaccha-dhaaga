@@ -1,0 +1,177 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="section-heading">Order Details</h1>
+            <p>View and manage customer order information.</p>
+        </div>
+        <a href="/admin/orders" class="add-product-btn text-decoration-none">
+    <i class="fa-solid fa-arrow-left me-2"></i> Back to Orders
+</a>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4 mt-4">
+        <h4 class="mb-3">Customer Details</h4>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <p class="mb-1 text-muted">Customer Name</p>
+                <h6><%= order.customerName %></h6>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted">Email Address</p>
+                <h6><%= order.email || "N/A" %></h6>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted">Phone Number</p>
+                <h6><%= order.phone %></h6>
+            </div>
+            <div class="col-md-6">
+                <p class="mb-1 text-muted">Order Date</p>
+                <h6><%= new Date(order.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %></h6>
+            </div>
+            <div class="col-12">
+                <p class="mb-1 text-muted">Delivery Address</p>
+                <h6><%= order.address %>, <%= order.city %> - <%= order.pincode %></h6>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card border-0 shadow-sm p-4 mt-4">
+        <h4 class="mb-3">Ordered Products</h4>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Size</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img
+    src="<%= (order.product && order.product.images && order.product.images.length > 0) ? order.product.images[0].url : 'https://placehold.co/70x80?text=No+Image' %>"
+    alt="Product"
+    width="60"
+    height="70"
+    class="rounded"
+    style="object-fit: cover;"
+>
+                                <span><%= order.product ? order.product.name : "Product Deleted" %></span>
+                            </div>
+                        </td>
+                        <td><%= order.selectedSize %></td>
+                        <td><%= order.quantity %></td>
+                        <td>₹<%= order.price.toLocaleString("en-IN") %></td>
+                        <td>₹<%= order.totalPrice.toLocaleString("en-IN") %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <hr>
+        <div class="text-end">
+            <h5>Total Amount: ₹<%= order.totalPrice.toLocaleString("en-IN") %></h5>
+        </div>
+    </div>
+
+<div class="card border-0 shadow-sm p-4 mt-4">
+    <h4 class="mb-3">Payment Verification</h4>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Method</p>
+                <h6><%= order.paymentMethod %></h6>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Status</p>
+                <span class="badge <%= order.paymentStatus === 'Paid' ? 'bg-success' : 'bg-warning text-dark' %>">
+                    <%= order.paymentStatus %>
+                </span>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Transaction ID / UTR</p>
+                <h6><%= order.transactionId %></h6>
+            </div>
+            <div class="mb-3">
+                <p class="text-muted mb-1">Payment Amount</p>
+                <h6>₹<%= order.totalPrice.toLocaleString("en-IN") %></h6>
+            </div>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <p class="text-muted mb-2">Payment Screenshot</p>
+            <% if (order.paymentScreenshot) { %>
+                <a href="<%= order.paymentScreenshot %>" target="_blank">
+                    <img 
+                        src="<%= order.paymentScreenshot %>" 
+                        alt="Payment Screenshot" 
+                        class="img-thumbnail rounded"
+                        style="max-width: 200px; max-height: 200px; object-fit: contain;"
+                    >
+                </a>
+                <p class="text-muted mt-2" style="font-size: 0.8rem;">Click to view full size</p>
+            <% } else { %>
+                <p class="text-danger">No screenshot uploaded.</p>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+    <div class="card border-0 shadow-sm p-4 mt-4">
+        <h4 class="mb-3">Order & Payment Management</h4>
+        
+        <form action="/admin/orders/<%= order._id %>/status" method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Payment Status</label>
+                    <select name="paymentStatus" class="form-select">
+                        <option value="Pending" <%= order.paymentStatus === 'Pending' ? 'selected' : '' %>>Pending</option>
+                        <option value="Paid" <%= order.paymentStatus === 'Paid' ? 'selected' : '' %>>Paid</option>
+                        <option value="Rejected" <%= order.paymentStatus === 'Rejected' ? 'selected' : '' %>>Rejected</option>
+                    </select>
+                </div>
+
+
+                <div class="col-md-6">
+                    <label class="form-label">Order Status</label>
+                    <select name="orderStatus" class="form-select">
+                        <option value="Pending Verification" <%= order.orderStatus === 'Pending Verification' ? 'selected' : '' %>>Pending Verification</option>
+                        <option value="Confirmed" <%= order.orderStatus === 'Confirmed' ? 'selected' : '' %>>Confirmed</option>
+                        <option value="Shipped" <%= order.orderStatus === 'Shipped' ? 'selected' : '' %>>Shipped</option>
+                        <option value="Delivered" <%= order.orderStatus === 'Delivered' ? 'selected' : '' %>>Delivered</option>
+                        <option value="Cancelled" <%= order.orderStatus === 'Cancelled' ? 'selected' : '' %>>Cancelled</option>
+                    </select>
+                </div>
+            </div>
+
+            <hr>
+
+            <div>
+                <button type="submit" class="add-product-btn py-2 mt-3">
+    <b>Update Status</b>
+</button>
+            </div>
+        </form>
+
+       
+<% if (order.orderStatus === 'Confirmed' || order.orderStatus === 'Delivered') { %>
+    <div class="mt-4 pt-3 border-top">
+        <h4 class="text-danger mb-3">Danger Zone</h4>
+        <p class="text-muted">Deleting this order will permanently remove it from the database. This action cannot be undone.</p>
+        <form action="/admin/orders/<%= order._id %>/delete" method="POST" onsubmit="return confirm('Are you sure you want to delete this order permanently?');">
+            <button type="submit" class="btn btn-danger">
+                <i class="fa-solid fa-trash me-2"></i> Delete Order Permanently
+            </button>
+        </form>
+    </div>
+<% } %>
+    </div>
+
+</div>

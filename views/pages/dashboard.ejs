@@ -1,0 +1,117 @@
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4 admin-dashboard">
+
+    
+    <div class="mb-4">
+        <h1 class="section-heading">Admin Dashboard</h1>
+        <p>Welcome to Kaccha Dhaaga Admin Panel</p>
+    </div>
+
+   
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #EDF1E5;">
+                <h2><%= totalProducts %></h2>
+                <p class="mb-0">Total Products</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #EDF1E5;">
+                <h2><%= totalOrders %></h2>
+                <p class="mb-0">Total Orders</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #EDF1E5;">
+                <h2><%= totalCustomers %></h2>
+                <p class="mb-0">Total Customers</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #EDF1E5;">
+                <h2><%= totalReviews %></h2>
+                <p class="mb-0">Total Reviews</p>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="row g-3 mb-3">
+
+        
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #FFF3CD;">
+                <h2><%= typeof pendingOrders !== 'undefined' ? pendingOrders : 0 %></h2>
+                <p class="mb-0">Pending Orders</p>
+            </div>
+        </div>
+
+        
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #E5F1DF;">
+                <h2><%= typeof confirmedOrders !== 'undefined' ? confirmedOrders : 0 %></h2>
+                <p class="mb-0">Confirmed Orders</p>
+            </div>
+        </div>
+
+      
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #F5D6D3;">
+                <h2>₹<%= typeof pendingPayments !== 'undefined' ? pendingPayments : 0 %></h2>
+                <p class="mb-0">Pending Payments</p>
+            </div>
+        </div>
+
+       
+        <div class="col-md-3 col-6">
+            <div class="card border-0 shadow-sm p-3" style="background-color: #E5F1DF;">
+                <h2>₹<%= typeof confirmedPayments !== 'undefined' ? confirmedPayments : 0 %></h2>
+                <p class="mb-0">Confirmed Payments</p>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="row g-4 ">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-70">
+                <h4>Manage Products</h4>
+                <p>Add, edit and delete products.</p>
+                <a href="/products" class="add-product-btn mt-auto d-flex align-items-center justify-content-center text-decoration-none">
+                    View Products
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-70">
+                <h4>Manage Orders</h4>
+                <p>View and manage customer orders.</p>
+                <a href="/admin/orders" class="add-product-btn mt-auto d-flex align-items-center justify-content-center text-decoration-none">
+                    View Orders
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 h-70">
+                <h4>Manage Users</h4>
+                <p>View registered customers.</p>
+                <a href="/admin/users" class="add-product-btn mt-auto d-flex align-items-center justify-content-center text-decoration-none">
+                    View Users
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
