@@ -2,15 +2,16 @@ const nodemailer = require('nodemailer');
 
 const sendEmail = async (options) => {
     const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: process.env.BREVO_HOST || 'smtp-relay.brevo.com',
+        port: process.env.BREVO_PORT || 587,
         auth: {
-            user: 'mohdasif639444@gmail.com', 
-            pass: 'xwcc wfna yaom yvwt'         
+            user: process.env.BREVO_USER,
+            pass: process.env.BREVO_PASS
         }
     });
 
     const mailOptions = {
-        from: '"Kaccha Dhaaga" <mohdasif639444@gmail.com>',
+        from: `"Kaccha Dhaaga" <${process.env.BREVO_USER}>`,
         to: options.email,
         subject: options.subject,
         html: options.message
